@@ -1,0 +1,99 @@
+# tigr-assets-daomai / assets_daomai/_render.tg
+#
+# Runtime drawing helpers shared by the generated _icons.tg / _emoji.tg.
+# Geometry is stored in viewBox-units * 256 (`v`); these helpers scale it to
+# the requested pixel `size` for a viewBox span `vb` (24 for icons, 128 for
+# emoji) and issue DaoMaiUI's stable anti-aliased paint primitives.
+#
+# Device coordinates are 24.8 fixed point (one pixel = 256), origin top-left.
+# A stored unit u = v / 256 lands at device 24.8:  ox*256 + v*size/vb.
+# Colours are 0xAARRGGBB. `pt` is a DuiPainter already aimed at `pix`
+# (e.g. a UiFramebuffer's .paint / .pix, see __init__.py).
+
+from daomaiui.render.paint import DuiPainter, dui_paint_polyline, dui_paint_polygon, dui_paint_circle, dui_paint_circle_stroke, dui_paint_rrect, dui_paint_rrect_stroke
+
+_AD_STROKE_CENTER = 1        # DUI_STROKE_CENTER: stroke centred on the edge
+_AD_MIN_W = 48               # thinnest stroke/radius we let through (~0.19 px)
+
+
+def _ad_len(v: int, size: int, vb: int) -> int:
+    """Scale a stored length (viewBox-units * 256) to device 24.8."""
+    return (v * size + (vb >> 1)) // vb
+
+
+def _ad_build(flat: list[int], ox: int, oy: int, size: int, vb: int, xs: list[int], ys: list[int]):
+    """Fill xs/ys (device 24.8) from a flat [x0,y0,x1,y1,...] stored point list."""
+    o_x = ox * 256
+    o_y = oy * 256
+    hb = vb >> 1
+    n = len(flat)
+    i = 0
+    while i + 1 < n:
+        xs.append(o_x + (flat[i] * size + hb) // vb)
+        ys.append(o_y + (flat[i + 1] * size + hb) // vb)
+        i += 2
+
+
+def _ad_stroke(pt: DuiPainter, pix: list[int], flat: list[int], ox: int, oy: int, size: int, vb: int, sw: int, closed: bool, color: int):
+    """Stroke an open or closed polyline (round caps and joins)."""
+    xs: list[int] = []
+    ys: list[int] = []
+    _ad_build(flat, ox, oy, size, vb, xs, ys)
+    w = _ad_len(sw, size, vb)
+    if w < _AD_MIN_W:
+        w = _AD_MIN_W
+    dui_paint_polyline(pt, pix, xs, ys, w, closed, color)
+
+
+def _ad_fill(pt: DuiPainter, pix: list[int], flat: list[int], ox: int, oy: int, size: int, vb: int, color: int):
+    """Fill a closed polygon (a tessellated ellipse or filled path subpath)."""
+    xs: list[int] = []
+    ys: list[int] = []
+    _ad_build(flat, ox, oy, size, vb, xs, ys)
+    dui_paint_polygon(pt, pix, xs, ys, color)
+
+
+def _ad_circle(pt: DuiPainter, pix: list[int], cxv: int, cyv: int, rv: int, ox: int, oy: int, size: int, vb: int, color: int):
+    """Filled circle."""
+    cx = ox * 256 + _ad_len(cxv, size, vb)
+    cy = oy * 256 + _ad_len(cyv, size, vb)
+    r = _ad_len(rv, size, vb)
+    if r < _AD_MIN_W:
+        r = _AD_MIN_W
+    dui_paint_circle(pt, pix, cx, cy, r, color)
+
+
+def _ad_circle_stroke(pt: DuiPainter, pix: list[int], cxv: int, cyv: int, rv: int, ox: int, oy: int, size: int, vb: int, sw: int, color: int):
+    """Circle outline (a small radius with a wide stroke reads as a dot)."""
+    cx = ox * 256 + _ad_len(cxv, size, vb)
+    cy = oy * 256 + _ad_len(cyv, size, vb)
+    r = _ad_len(rv, size, vb)
+    if r < 1:
+        r = 1
+    w = _ad_len(sw, size, vb)
+    if w < _AD_MIN_W:
+        w = _AD_MIN_W
+    dui_paint_circle_stroke(pt, pix, cx, cy, r, w, color)
+
+
+def _ad_rrect(pt: DuiPainter, pix: list[int], xv: int, yv: int, wv: int, hv: int, rv: int, ox: int, oy: int, size: int, vb: int, color: int):
+    """Filled (optionally rounded) rectangle."""
+    x = ox * 256 + _ad_len(xv, size, vb)
+    y = oy * 256 + _ad_len(yv, size, vb)
+    w = _ad_len(wv, size, vb)
+    h = _ad_len(hv, size, vb)
+    r = _ad_len(rv, size, vb)
+    dui_paint_rrect(pt, pix, x, y, w, h, r, color)
+
+
+def _ad_rrect_stroke(pt: DuiPainter, pix: list[int], xv: int, yv: int, wv: int, hv: int, rv: int, ox: int, oy: int, size: int, vb: int, sw: int, color: int):
+    """Outline of an (optionally rounded) rectangle, centred on the edge."""
+    x = ox * 256 + _ad_len(xv, size, vb)
+    y = oy * 256 + _ad_len(yv, size, vb)
+    w = _ad_len(wv, size, vb)
+    h = _ad_len(hv, size, vb)
+    r = _ad_len(rv, size, vb)
+    sv = _ad_len(sw, size, vb)
+    if sv < _AD_MIN_W:
+        sv = _AD_MIN_W
+    dui_paint_rrect_stroke(pt, pix, x, y, w, h, r, sv, _AD_STROKE_CENTER, color)

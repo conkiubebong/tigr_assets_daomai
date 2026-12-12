@@ -1,0 +1,10 @@
+{
+  "name": "tigr-assets-daomai",
+  "description": "First-party DaoMai line-icon and emoji sticker sets as DaoMaiUI vector draw functions (tintable monochrome icons + flat-color emoji).",
+  "latest": "",
+  "versions": {},
+  "imports": [
+    "assets_daomai"
+  ],
+  "verified_targets": []
+}

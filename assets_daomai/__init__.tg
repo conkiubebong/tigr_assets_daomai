@@ -1,0 +1,80 @@
+# tigr-assets-daomai / assets_daomai/__init__.tg
+#
+# The first-party DaoMai asset sets as DaoMaiUI vector draw functions:
+#   * 186 monochrome line icons (viewBox 24), TINTABLE - every stroke uses
+#     the caller's `color` (0xAARRGGBB), the SVG `currentColor`.
+#   * 28 flat-colour emoji stickers (viewBox 128) that keep their own palette.
+#
+# Every curve (Q/C/T/S bezier, A arc) and every ellipse was tessellated to
+# short line segments at build time (see tools/svg_to_tigr.ps1); the module
+# draws polylines, polygons, circles and rounded rectangles through DaoMaiUI's
+# stable painter. Depends only on `daomaiui` for the paint API.
+#
+# Coordinates `x`, `y` and `size` are device PIXELS; the asset is scaled to a
+# `size` x `size` box with its top-left at (x, y). `pt` is a DuiPainter already
+# aimed at the pixel buffer `pix` - a UiFramebuffer exposes these as
+# `fb.paint` and `fb.pix`; the `*_on` helpers take the framebuffer directly.
+
+from daomaiui.render.paint import DuiPainter
+from daomaiui.render.raster import UiFramebuffer
+from assets_daomai._icons import _icon_paint, _icon_names
+from assets_daomai._emoji import _emoji_paint, _emoji_names
+
+
+def assets_icon_draw(pt: DuiPainter, pix: list[int], name: str, x: int, y: int, size: int, color: int) -> bool:
+    """Draw monochrome line icon `name` into `pix` at (x, y), `size` px square,
+    tinted `color` (0xAARRGGBB applied to every stroke). Returns False for an
+    unknown name (nothing is drawn)."""
+    return _icon_paint(pt, pix, name, x, y, size, color)
+
+
+def assets_emoji_draw(pt: DuiPainter, pix: list[int], name: str, x: int, y: int, size: int) -> bool:
+    """Draw flat-colour emoji `name` (its own palette) into `pix` at (x, y),
+    `size` px square. Returns False for an unknown name."""
+    return _emoji_paint(pt, pix, name, x, y, size)
+
+
+def assets_icon_on(fb: UiFramebuffer, name: str, x: int, y: int, size: int, color: int) -> bool:
+    """`assets_icon_draw` onto a UiFramebuffer (uses fb.paint / fb.pix)."""
+    return _icon_paint(fb.paint, fb.pix, name, x, y, size, color)
+
+
+def assets_emoji_on(fb: UiFramebuffer, name: str, x: int, y: int, size: int) -> bool:
+    """`assets_emoji_draw` onto a UiFramebuffer (uses fb.paint / fb.pix)."""
+    return _emoji_paint(fb.paint, fb.pix, name, x, y, size)
+
+
+def assets_icon_names() -> list[str]:
+    """Every icon name (186), sorted."""
+    return _icon_names()
+
+
+def assets_emoji_names() -> list[str]:
+    """Every emoji name (28), in manifest order."""
+    return _emoji_names()
+
+
+def assets_icon_has(name: str) -> bool:
+    """True if `name` is a known icon."""
+    names = _icon_names()
+    for n in names:
+        if n == name:
+            return True
+    return False
+
+
+def assets_emoji_has(name: str) -> bool:
+    """True if `name` is a known emoji."""
+    names = _emoji_names()
+    for n in names:
+        if n == name:
+            return True
+    return False
+
+
+def assets_icon_count() -> int:
+    return len(_icon_names())
+
+
+def assets_emoji_count() -> int:
+    return len(_emoji_names())

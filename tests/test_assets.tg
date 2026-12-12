@@ -1,0 +1,164 @@
+# tigr-assets-daomai tests.
+#
+# Run from the repo root with both this repo and the daomaiui kit on the path:
+#   daomai run --strict --path . --path E:\github\tigr-DaoMaiUI tests/test_assets.tg
+# or via tests/run_tests.ps1.
+#
+# Renders every icon and every emoji into an offscreen UiFramebuffer and
+# checks each one leaves non-empty ink that stays inside its box; spot-checks
+# that icons honour the tint colour and emoji keep their own palette; and
+# writes a contact sheet of the whole set as a PPM for visual review.
+
+import fs
+from daomaiui.render.raster import UiFramebuffer, dui_fb_to_ppm
+from assets_daomai import assets_icon_draw, assets_emoji_draw, assets_icon_on, assets_emoji_on
+from assets_daomai import assets_icon_names, assets_emoji_names, assets_icon_has, assets_emoji_has
+from assets_daomai import assets_icon_count, assets_emoji_count
+
+_BG = 0xFF101014
+
+
+def _fill(fb: UiFramebuffer, c: int):
+    i = 0
+    n = fb.w * fb.h
+    while i < n:
+        fb.pix[i] = c
+        i += 1
+
+
+def _ink(fb: UiFramebuffer, x0: int, y0: int, x1: int, y1: int) -> int:
+    c = 0
+    y = y0
+    while y < y1:
+        x = x0
+        while x < x1:
+            if fb.pix[y * fb.w + x] != _BG:
+                c += 1
+            x += 1
+        y += 1
+    return c
+
+
+# ---------------------------------------------------------------- counts ---
+assert assets_icon_count() == 186, "icon count"
+assert assets_emoji_count() == 28, "emoji count"
+assert len(assets_icon_names()) == 186, "icon names length"
+assert len(assets_emoji_names()) == 28, "emoji names length"
+assert assets_icon_has("bell"), "has bell"
+assert assets_icon_has("database"), "has database"
+assert not assets_icon_has("not-an-icon"), "missing icon"
+assert assets_emoji_has("blossom-happy"), "has blossom-happy"
+assert not assets_emoji_has("not-an-emoji"), "missing emoji"
+
+# --------------------------------------------- every icon leaves in-box ink ---
+# Draw into the centre of a padded buffer; assert ink in the box and none in
+# the outer margin (the glyph stays inside its size x size box).
+_SIZE = 40
+_MARGIN = 6
+_W = _SIZE + 2 * _MARGIN
+fb = UiFramebuffer()
+fb.resize(_W, _W)
+
+icon_names = assets_icon_names()
+ii = 0
+while ii < len(icon_names):
+    nm = icon_names[ii]
+    _fill(fb, _BG)
+    ok = assets_icon_on(fb, nm, _MARGIN, _MARGIN, _SIZE, 0xFFE8EAED)
+    assert ok, "icon draw returned false: " + nm
+    inside = _ink(fb, _MARGIN, _MARGIN, _MARGIN + _SIZE, _MARGIN + _SIZE)
+    whole = _ink(fb, 0, 0, _W, _W)
+    assert inside > 0, "icon has no ink: " + nm
+    assert whole == inside, "icon ink spilled outside its box: " + nm
+    ii += 1
+
+emoji_names = assets_emoji_names()
+ei = 0
+while ei < len(emoji_names):
+    nm = emoji_names[ei]
+    _fill(fb, _BG)
+    ok = assets_emoji_on(fb, nm, _MARGIN, _MARGIN, _SIZE)
+    assert ok, "emoji draw returned false: " + nm
+    inside = _ink(fb, _MARGIN, _MARGIN, _MARGIN + _SIZE, _MARGIN + _SIZE)
+    whole = _ink(fb, 0, 0, _W, _W)
+    assert inside > 0, "emoji has no ink: " + nm
+    assert whole == inside, "emoji ink spilled outside its box: " + nm
+    ei += 1
+
+# ------------------------------------------------- unknown name draws nothing ---
+_fill(fb, _BG)
+assert not assets_icon_on(fb, "nope", _MARGIN, _MARGIN, _SIZE, 0xFFFFFFFF), "unknown icon returns false"
+assert _ink(fb, 0, 0, _W, _W) == 0, "unknown icon drew ink"
+assert not assets_emoji_on(fb, "nope", _MARGIN, _MARGIN, _SIZE), "unknown emoji returns false"
+
+# ------------------------------------------------------- icons are tintable ---
+# The same icon in red must leave a strongly red pixel; in blue a blue one.
+def _has_pixel(fb: UiFramebuffer, want_hi: int, lo_a: int, lo_b: int) -> bool:
+    # True if some pixel has channel `want_hi` high and the other two low.
+    i = 0
+    n = fb.w * fb.h
+    while i < n:
+        p = fb.pix[i]
+        r = (p >> 16) & 255
+        g = (p >> 8) & 255
+        b = p & 255
+        if want_hi == 0:
+            if r > 180 and g < 110 and b < 110:
+                return True
+        elif want_hi == 2:
+            if b > 180 and r < 110 and g < 110:
+                return True
+        i += 1
+    return False
+
+
+_fill(fb, _BG)
+assets_icon_on(fb, "square", _MARGIN, _MARGIN, _SIZE, 0xFFFF0000)
+assert _has_pixel(fb, 0, 0, 0), "red tint not applied"
+_fill(fb, _BG)
+assets_icon_on(fb, "square", _MARGIN, _MARGIN, _SIZE, 0xFF0000FF)
+assert _has_pixel(fb, 2, 0, 0), "blue tint not applied"
+
+# ---------------------------------------------- emoji keep their own palette ---
+# `error` is a red disc with a white cross: both colours must be present and
+# independent of any tint argument (there is none).
+_fill(fb, _BG)
+assets_emoji_on(fb, "error", _MARGIN, _MARGIN, _SIZE)
+assert _has_pixel(fb, 0, 0, 0), "emoji red missing"
+have_white = False
+wi = 0
+while wi < fb.w * fb.h:
+    p = fb.pix[wi]
+    if ((p >> 16) & 255) > 230 and ((p >> 8) & 255) > 230 and (p & 255) > 230:
+        have_white = True
+    wi += 1
+assert have_white, "emoji white cross missing"
+
+# ------------------------------------------------- contact sheet for review ---
+# A grid of every icon (tinted light) then every emoji. Written next to the
+# test output as a P3 PPM.
+_CELL = 40
+_PAD = 4
+_COLS = 12
+_all = len(icon_names) + len(emoji_names)
+_rows = (_all + _COLS - 1) // _COLS
+sheet = UiFramebuffer()
+sheet.resize(_COLS * _CELL, _rows * _CELL)
+_fill(sheet, 0xFF14171C)
+gi = 0
+while gi < len(icon_names):
+    cx = (gi % _COLS) * _CELL
+    cy = (gi // _COLS) * _CELL
+    assets_icon_on(sheet, icon_names[gi], cx + _PAD, cy + _PAD, _CELL - 2 * _PAD, 0xFFE8EAED)
+    gi += 1
+gb = len(icon_names)
+gj = 0
+while gj < len(emoji_names):
+    k = gb + gj
+    cx = (k % _COLS) * _CELL
+    cy = (k // _COLS) * _CELL
+    assets_emoji_on(sheet, emoji_names[gj], cx + _PAD, cy + _PAD, _CELL - 2 * _PAD)
+    gj += 1
+fs.write_text("assets_contact_sheet.ppm", dui_fb_to_ppm(sheet))
+
+print("OK: 186 icons + 28 emoji rendered; contact sheet -> assets_contact_sheet.ppm")

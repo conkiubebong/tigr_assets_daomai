@@ -1,0 +1,147 @@
+{
+  "name": "DaoMai-Emoji-Stickers",
+  "viewBox": "0 0 128 128",
+  "count": 28,
+  "icons": [
+    {
+      "name": "online",
+      "file": "online.svg",
+      "group": "status"
+    },
+    {
+      "name": "offline",
+      "file": "offline.svg",
+      "group": "status"
+    },
+    {
+      "name": "connecting",
+      "file": "connecting.svg",
+      "group": "status"
+    },
+    {
+      "name": "error",
+      "file": "error.svg",
+      "group": "status"
+    },
+    {
+      "name": "warning",
+      "file": "warning.svg",
+      "group": "status"
+    },
+    {
+      "name": "success",
+      "file": "success.svg",
+      "group": "status"
+    },
+    {
+      "name": "working",
+      "file": "working.svg",
+      "group": "status"
+    },
+    {
+      "name": "locked",
+      "file": "locked.svg",
+      "group": "status"
+    },
+    {
+      "name": "unlocked",
+      "file": "unlocked.svg",
+      "group": "status"
+    },
+    {
+      "name": "charging",
+      "file": "charging.svg",
+      "group": "status"
+    },
+    {
+      "name": "battery-low",
+      "file": "battery-low.svg",
+      "group": "status"
+    },
+    {
+      "name": "wifi-ok",
+      "file": "wifi-ok.svg",
+      "group": "status"
+    },
+    {
+      "name": "wifi-off",
+      "file": "wifi-off.svg",
+      "group": "status"
+    },
+    {
+      "name": "usb",
+      "file": "usb.svg",
+      "group": "status"
+    },
+    {
+      "name": "casting",
+      "file": "casting.svg",
+      "group": "status"
+    },
+    {
+      "name": "recording",
+      "file": "recording.svg",
+      "group": "status"
+    },
+    {
+      "name": "muted",
+      "file": "muted.svg",
+      "group": "status"
+    },
+    {
+      "name": "pinned",
+      "file": "pinned.svg",
+      "group": "status"
+    },
+    {
+      "name": "favorite",
+      "file": "favorite.svg",
+      "group": "status"
+    },
+    {
+      "name": "new-badge",
+      "file": "new-badge.svg",
+      "group": "status"
+    },
+    {
+      "name": "blossom-happy",
+      "file": "blossom-happy.svg",
+      "group": "mascot"
+    },
+    {
+      "name": "blossom-sad",
+      "file": "blossom-sad.svg",
+      "group": "mascot"
+    },
+    {
+      "name": "blossom-celebrate",
+      "file": "blossom-celebrate.svg",
+      "group": "mascot"
+    },
+    {
+      "name": "blossom-thinking",
+      "file": "blossom-thinking.svg",
+      "group": "mascot"
+    },
+    {
+      "name": "blossom-ok",
+      "file": "blossom-ok.svg",
+      "group": "mascot"
+    },
+    {
+      "name": "blossom-dizzy",
+      "file": "blossom-dizzy.svg",
+      "group": "mascot"
+    },
+    {
+      "name": "blossom-sleep",
+      "file": "blossom-sleep.svg",
+      "group": "mascot"
+    },
+    {
+      "name": "blossom-wave",
+      "file": "blossom-wave.svg",
+      "group": "mascot"
+    }
+  ]
+}
