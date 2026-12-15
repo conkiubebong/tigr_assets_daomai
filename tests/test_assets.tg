@@ -1,7 +1,7 @@
-# tigr-assets-daomai tests.
+# tigr_assets_daomai tests.
 #
 # Run from the repo root with both this repo and the daomaiui kit on the path:
-#   daomai run --strict --path . --path E:\github\tigr-DaoMaiUI tests/test_assets.tg
+#   daomai run --strict --path . --path E:\github\tigr_daomaiui tests/test_assets.tg
 # or via tests/run_tests.ps1.
 #
 # Renders every icon and every emoji into an offscreen UiFramebuffer and

@@ -1,4 +1,4 @@
-# tigr-assets-daomai / assets_daomai/_render.tg
+# tigr_assets_daomai / assets_daomai/_render.tg
 #
 # Runtime drawing helpers shared by the generated _icons.tg / _emoji.tg.
 # Geometry is stored in viewBox-units * 256 (`v`); these helpers scale it to

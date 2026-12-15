@@ -27,7 +27,7 @@ The module test expects 186 icons and 28 emoji; update those numbers when you ad
 ## Tests
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Daomai <path to daomai.exe> -DaoMaiUI <path to the tigr-daomaiui repository>
+powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Daomai <path to daomai.exe> -DaoMaiUI <path to the tigr_daomaiui repository>
 ```
 
 The test draws every icon and emoji off-screen and checks that each one leaves some ink and stays inside its box. It also checks that an icon takes the tint colour, that the `error` emoji keeps its red and white, and that an unknown name draws nothing. It writes a contact sheet of the whole set, `assets_contact_sheet.ppm`, for visual review; the script prints where.

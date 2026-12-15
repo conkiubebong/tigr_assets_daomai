@@ -3,10 +3,10 @@
 ## Install
 
 ```sh
-daomai install tigr-assets-daomai
+daomai install tigr_assets_daomai
 ```
 
-The module depends on `tigr-daomaiui` (`import daomaiui`), and uses only its paint API.
+The module depends on `tigr_daomaiui` (`import daomaiui`), and uses only its paint API.
 
 ## Coordinates and colours
 

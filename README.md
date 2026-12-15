@@ -1,14 +1,14 @@
-# tigr-assets-daomai
+# tigr_assets_daomai
 
 The first-party DaoMai asset sets as DaoMaiUI vector draw functions: 186 monochrome line icons that take the colour you pass, and 28 flat-colour emoji stickers that keep their own palette. Verified on Windows x64.
 
 ## Install
 
 ```sh
-daomai install tigr-assets-daomai
+daomai install tigr_assets_daomai
 ```
 
-Depends on `tigr-daomaiui`, for the paint API only.
+Depends on `tigr_daomaiui`, for the paint API only.
 
 ## Quick start
 

@@ -1,4 +1,4 @@
-# tigr-assets-daomai documentation
+# tigr_assets_daomai documentation
 
 - [Drawing icons and emoji](drawing.md): install, coordinates, colours, the two kinds of draw call, unknown names.
 - [Asset names](names.md): all 186 icons and 28 emoji, with a picture of the whole set.

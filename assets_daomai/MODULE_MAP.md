@@ -2,7 +2,7 @@
 
 ## Capabilities
 
-Distribution `tigr-assets-daomai` exposes `import assets_daomai`: the
+Distribution `tigr_assets_daomai` exposes `import assets_daomai`: the
 project's first-party DaoMai asset sets as DaoMaiUI vector draw functions.
 
 | Capability | Public API | Verified targets |
@@ -41,6 +41,6 @@ one per ~15 degrees of arc); ellipses are drawn as filled polygons.
 
 ## Dependencies
 
-- `tigr-daomaiui` (`import daomaiui`) — paint API: `DuiPainter`,
+- `tigr_daomaiui` (`import daomaiui`) — paint API: `DuiPainter`,
   `UiFramebuffer`, `dui_paint_polyline` / `_polygon` / `_circle` /
   `_circle_stroke` / `_rrect` / `_rrect_stroke`.
