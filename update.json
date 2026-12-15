@@ -1,7 +1,7 @@
 {
   "name": "tigr_assets_daomai",
   "description": "First-party DaoMai line-icon and emoji sticker sets as DaoMaiUI vector draw functions (tintable monochrome icons + flat-color emoji).",
-  "latest": "v0.1.0",
+  "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr-assets-daomai/releases/download/v0.1.0/tigr-assets-daomai-v0.1.0.zip",
@@ -9,6 +9,14 @@
       "date": "2026-12-12",
       "dependencies": {
         "tigr-daomaiui": "v0.2.7"
+      }
+    },
+    "v0.2.0": {
+      "url": "https://github.com/conkiubebong/tigr_assets_daomai/releases/download/v0.2.0/tigr_assets_daomai-v0.2.0.zip",
+      "sha256": "71e867d8f24e90ba1df4766672867d0fd29ad328565cc8610ab9c753bd97e772",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_daomaiui": "v0.3.0"
       }
     }
   },
