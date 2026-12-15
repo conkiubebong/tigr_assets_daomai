@@ -1,6 +1,10 @@
 {
   "name": "tigr_assets_daomai",
   "description": "First-party DaoMai line-icon and emoji sticker sets as DaoMaiUI vector draw functions (tintable monochrome icons + flat-color emoji).",
+  "summary": "First-party DaoMai asset sets drawn as DaoMaiUI vector functions: 186 tintable line icons and 28 flat-colour emoji stickers.",
+  "domain": "ui-desktop",
+  "use_when": "Draw built-in icons or emoji stickers in a DaoMaiUI interface; it requires tigr_daomaiui and is not a general image library.",
+  "keywords": ["icons", "emoji", "stickers", "daomai", "vector icons", "line icons", "assets"],
   "latest": "v0.2.0",
   "versions": {
     "v0.1.0": {
