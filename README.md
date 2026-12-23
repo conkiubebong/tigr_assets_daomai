@@ -36,4 +36,4 @@ Full index, including how to regenerate and test the set: [assets_daomai/docs/RE
 
 ## Licence
 
-Original first-party work (code and the bundled SVG art), dual-licensed under either [MIT](assets_daomai/LICENSE-MIT) or [Apache-2.0](assets_daomai/LICENSE-APACHE) at your option.
+Original first-party work (code and the bundled SVG art), dual-licensed under either [MIT](assets_daomai/LICENSE-MIT) or [Apache-2.0](assets_daomai/LICENSE-APACHE) at your option. The icon drawings were AI-generated; their names follow the Lucide naming.
