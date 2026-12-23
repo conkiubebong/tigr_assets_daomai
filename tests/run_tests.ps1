@@ -9,6 +9,8 @@ param(
 )
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent $here
+$sibling = Join-Path (Split-Path -Parent $root) 'tigr_daomaiui'
+if (-not $PSBoundParameters.ContainsKey('DaoMaiUI') -and (Test-Path $sibling)) { $DaoMaiUI = $sibling }
 $out = Join-Path ([IO.Path]::GetTempPath()) "tigr_assets_daomai-tests"
 New-Item -ItemType Directory -Force $out | Out-Null
 $exe = Join-Path $out "test_assets.exe"
